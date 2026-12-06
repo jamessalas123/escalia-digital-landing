@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Escalia Digital — Software inteligente para negocios que no tienen tiempo que perder</title>
-<meta name="description" content="Creamos software de gestión a medida para autónomos y pequeños negocios. Tempia para negocios con cita y Pide Digital para comida rápida."/>
+<title>Escalia Digital — Estudio de automatización e IA para negocios locales</title>
+<meta name="description" content="Estudio de automatización e IA para negocios locales. Tempia para negocios con cita y Pide Digital para comida rápida: reservas, pedidos, cobros y WhatsApp automático."/>
+<meta name="theme-color" content="#111214"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
@@ -17,271 +18,300 @@ tailwind.config = {
         display: ['Space Grotesk','Inter','ui-sans-serif','sans-serif'],
       },
       colors: {
-        background:'oklch(0.985 0.008 85 / <alpha-value>)',
-        foreground:'oklch(0.22 0.02 150 / <alpha-value>)',
-        ink:'oklch(0.16 0.015 150 / <alpha-value>)',
-        surface:'oklch(0.965 0.012 85 / <alpha-value>)',
-        primary:'oklch(0.36 0.06 155 / <alpha-value>)',
-        'primary-foreground':'oklch(0.985 0.008 85 / <alpha-value>)',
-        muted:'oklch(0.94 0.012 90 / <alpha-value>)',
-        'muted-foreground':'oklch(0.48 0.02 150 / <alpha-value>)',
-        accent:'oklch(0.62 0.14 148 / <alpha-value>)',
-        border:'oklch(0.88 0.015 90 / <alpha-value>)',
+        paper:'#FAFAF7',
+        ink:'#111214',
+        body:'#3A3D44',
+        muted:'#6B6F78',
+        line:'#E7E6E1',
+        soft:'#F2F1EC',
+        tempia:{ DEFAULT:'#5B2EFF', dark:'#3D1BC7', tint:'#F3EFFF', line:'#E1D8FF' },
+        pide:{ DEFAULT:'#F5A524', dark:'#1E2A44', tint:'#FFF6E6', line:'#F7E3BD' },
+      },
+      boxShadow: {
+        device:'0 30px 60px -20px rgba(17,18,20,.35), 0 12px 24px -12px rgba(17,18,20,.2)',
+        card:'0 1px 2px rgba(17,18,20,.04), 0 8px 24px -12px rgba(17,18,20,.12)',
       }
     }
   }
 }
 </script>
 <style>
-  body{-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11";}
+  html{scroll-behavior:smooth;}
+  body{-webkit-font-smoothing:antialiased;}
   h1,h2,h3{letter-spacing:-0.02em;}
   .font-display{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;letter-spacing:-0.035em;}
+  .eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;font-weight:600;}
+  .grain{background-image:radial-gradient(circle at 1px 1px, rgba(17,18,20,.06) 1px, transparent 0);background-size:22px 22px;}
+  .phone{border-radius:2.2rem;padding:.6rem;background:#111214;box-shadow:0 30px 60px -20px rgba(17,18,20,.45);}
+  .phone-screen{border-radius:1.7rem;overflow:hidden;background:#fff;position:relative;}
+  .phone-screen::before{content:"";position:absolute;top:.55rem;left:50%;transform:translateX(-50%);width:28%;height:.9rem;border-radius:999px;background:#111214;z-index:2;}
+  .browser{border-radius:1rem;overflow:hidden;background:#fff;border:1px solid rgba(17,18,20,.08);}
+  .browser-bar{display:flex;align-items:center;gap:.35rem;padding:.6rem .8rem;background:#F2F1EC;border-bottom:1px solid rgba(17,18,20,.06);}
+  .browser-bar i{width:.55rem;height:.55rem;border-radius:999px;background:#D6D4CD;display:block;}
+  .browser-bar span{margin-left:.6rem;flex:1;font-size:.7rem;color:#6B6F78;background:#fff;border-radius:999px;padding:.2rem .7rem;}
 </style>
 </head>
-<body class="bg-background text-foreground font-sans">
+<body class="bg-paper text-body font-sans">
 
-<header class="border-b border-border/60">
+<!-- NAV -->
+<header class="sticky top-0 z-40 border-b border-line/80 bg-paper/85 backdrop-blur">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-    <a href="#top" class="flex items-center gap-2">
-      <span class="grid h-7 w-7 place-items-center rounded-md bg-primary text-primary-foreground">
+    <a href="#top" class="flex items-center gap-2.5">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-ink text-white">
         <span class="font-display text-lg leading-none">e</span>
       </span>
-      <span class="text-sm font-semibold tracking-tight">Escalia Digital</span>
+      <span class="text-[15px] font-semibold tracking-tight text-ink">Escalia Digital</span>
     </a>
-    <nav class="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-      <a href="#problema" class="hover:text-foreground">El problema</a>
-      <a href="#solucion" class="hover:text-foreground">Solución</a>
-      <a href="#tempia" class="hover:text-foreground">Tempia</a>
-      <a href="#pide-digital" class="hover:text-foreground">Pide Digital</a>
-      <a href="#proceso" class="hover:text-foreground">Cómo trabajamos</a>
+    <nav class="hidden items-center gap-8 text-sm text-muted md:flex">
+      <a href="#productos" class="hover:text-ink">Productos</a>
+      <a href="#automatizacion" class="hover:text-ink">Automatización e IA</a>
+      <a href="#proceso" class="hover:text-ink">Cómo trabajamos</a>
+      <a href="#contacto" class="hover:text-ink">Contacto</a>
     </nav>
-    <a href="#contacto" class="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition hover:opacity-90">
+    <a href="#contacto" class="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-medium text-white transition hover:bg-black">
       Hablemos
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
     </a>
   </div>
 </header>
 
-<section id="top" class="border-b border-border/60">
-  <div class="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-12 md:py-28">
-    <div class="md:col-span-7">
-      <div class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted-foreground">
-        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-        Estudio de producto · Software a medida
+<!-- HERO -->
+<section id="top" class="relative overflow-hidden border-b border-line">
+  <div class="grain pointer-events-none absolute inset-0 opacity-60"></div>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-6 pb-24 pt-16 md:grid-cols-12 md:py-28">
+    <div class="md:col-span-6">
+      <div class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-xs text-muted shadow-card">
+        <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span></span>
+        Estudio de automatización e IA
       </div>
-      <h1 class="mt-6 font-display text-5xl leading-[1.02] text-ink md:text-7xl">
-        Software inteligente<br/>
-        para negocios que <span class="text-primary">no tienen tiempo</span> que perder.
+      <h1 class="mt-6 font-display text-5xl leading-[1.02] text-ink md:text-[4.2rem]">
+        Tu negocio local,<br/>funcionando <span class="relative whitespace-nowrap">en automático<svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" fill="none" preserveAspectRatio="none"><path d="M2 9c60-6 180-8 296-3" stroke="#F5A524" stroke-width="4" stroke-linecap="round"/></svg></span>.
       </h1>
-      <p class="mt-6 max-w-xl text-lg text-muted-foreground">
-        Creamos <strong class="font-semibold text-foreground">software de gestión a medida</strong> para autónomos y pequeños negocios. Automatiza tu día a día, entiende tus números, y vuelve a lo que de verdad importa — tu trabajo. Con <strong class="font-semibold text-foreground">Tempia</strong> para negocios con cita y <strong class="font-semibold text-foreground">Pide Digital</strong> para comida rápida.
+      <p class="mt-7 max-w-lg text-lg leading-relaxed text-muted">
+        Creamos herramientas con automatización e inteligencia artificial que <strong class="font-semibold text-ink">atienden, organizan y venden por ti</strong>: reservas, pedidos, cobros y avisos por WhatsApp. Listas para usar, sin complicaciones.
       </p>
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href="#producto" class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition hover:opacity-90">
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <a href="#productos" class="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-white transition hover:bg-black">
           Ver nuestros productos
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
-        <a href="#proceso" class="inline-flex items-center gap-2 rounded-full border border-border bg-background px-6 py-3 text-sm font-medium text-foreground transition hover:bg-surface">Cómo trabajamos</a>
-      </div>
-    </div>
-    <div class="md:col-span-5">
-      <div class="relative flex h-full min-h-[280px] items-center justify-center overflow-hidden rounded-2xl border border-border bg-surface">
-        <img src="/hero-cube.png" alt="Caja digital de Escalia — software a medida" class="h-full w-full object-cover rounded-2xl" />
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="problema" class="border-b border-border/60 bg-surface/60">
-  <div class="mx-auto max-w-6xl px-6 py-20">
-    <div class="grid gap-10 md:grid-cols-12">
-      <div class="md:col-span-5">
-        <p class="text-xs uppercase tracking-[0.2em] text-muted-foreground">01 · El problema</p>
-        <h2 class="mt-4 font-display text-4xl text-ink md:text-5xl">Cada semana pierdes horas gestionando lo que no genera ingresos.</h2>
-      </div>
-      <div class="md:col-span-6 md:col-start-7">
-        <p class="text-lg text-muted-foreground">Autónomos y pequeños negocios dedican una parte enorme de su tiempo a tareas manuales que se podrían automatizar. Ese tiempo no vuelve.</p>
-        <ul class="mt-8 space-y-3" id="problem-list"></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="solucion" class="border-b border-border/60">
-  <div class="mx-auto max-w-6xl px-6 py-24">
-    <div class="max-w-3xl">
-      <p class="text-xs uppercase tracking-[0.2em] text-muted-foreground">02 · Nuestra solución</p>
-      <h2 class="mt-4 font-display text-4xl text-ink md:text-5xl">Software de gestión hecho a la <span class="text-primary">medida de tu oficio</span>.</h2>
-      <p class="mt-5 text-lg text-muted-foreground">Sea cual sea tu negocio, digitalizamos exactamente lo que necesitas: citas o pedidos online, cobros claros, clientes registrados y analítica útil. Nada de plantillas genéricas ni funciones que sobran — solo lo que de verdad usas, pensado desde cero para cómo trabajas.</p>
-    </div>
-    <div class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2" id="solution-grid"></div>
-  </div>
-</section>
-
-<section id="producto" class="border-b border-border/60 bg-primary text-primary-foreground">
-  <div class="mx-auto max-w-6xl px-6 py-24">
-    <p class="text-xs uppercase tracking-[0.2em] text-primary-foreground/60">03 · Nuestros productos</p>
-    <h2 class="mt-4 max-w-3xl font-display text-4xl leading-[1.05] md:text-5xl">Dos productos, un mismo objetivo: que vendas más y trabajes menos.</h2>
-    <div class="mt-14 grid gap-6 md:grid-cols-2">
-      <article id="tempia" class="flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-8 md:p-10">
-        <div class="-mx-8 -mt-8 mb-8 overflow-hidden rounded-t-2xl border-b border-primary-foreground/10 bg-background md:-mx-10 md:-mt-10">
-          <img src="/tempia.jpg" alt="Tempia — pantalla de acceso de la app" loading="lazy" class="aspect-[16/11] w-full object-cover object-top"/>
-        </div>
-        <div class="flex items-center justify-between gap-4">
-          <span class="grid h-12 w-12 place-items-center rounded-xl bg-primary-foreground/10 text-accent">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-6 w-6"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
-          </span>
-          <span class="rounded-full border border-primary-foreground/20 px-3 py-1 text-xs text-primary-foreground/80">Para negocios con cita</span>
-        </div>
-        <h3 class="mt-6 font-display text-4xl">Tempia</h3>
-        <p class="mt-4 text-primary-foreground/75">Agenda, cobros y gestión de clientes para cualquier negocio que atiende con cita: peluquerías, barberías, centros de depilación, masajes, uñas y estética.</p>
-        <ul class="mt-6 flex-1 space-y-3">
-          <li class="flex items-start gap-3 text-sm text-primary-foreground/90">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mt-0.5 h-4 w-4 flex-shrink-0 text-accent"><polyline points="20 6 9 17 4 12"/></svg>
-            Reservas online y agenda visual del día
-          </li>
-          <li class="flex items-start gap-3 text-sm text-primary-foreground/90">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mt-0.5 h-4 w-4 flex-shrink-0 text-accent"><polyline points="20 6 9 17 4 12"/></svg>
-            Recordatorios a clientes por WhatsApp
-          </li>
-          <li class="flex items-start gap-3 text-sm text-primary-foreground/90">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mt-0.5 h-4 w-4 flex-shrink-0 text-accent"><polyline points="20 6 9 17 4 12"/></svg>
-            Caja: efectivo, tarjeta y transferencia
-          </li>
-          <li class="flex items-start gap-3 text-sm text-primary-foreground/90">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mt-0.5 h-4 w-4 flex-shrink-0 text-accent"><polyline points="20 6 9 17 4 12"/></svg>
-            Ficha de clientes e historial
-          </li>
-          <li class="flex items-start gap-3 text-sm text-primary-foreground/90">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mt-0.5 h-4 w-4 flex-shrink-0 text-accent"><polyline points="20 6 9 17 4 12"/></svg>
-            Panel con ingresos y rendimiento
-          </li>
-        </ul>
-        <a href="https://tempia.escaliadigital.com" target="_blank" rel="noreferrer" class="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-background px-6 py-3 text-sm font-medium text-primary transition hover:bg-surface">
-          Visitar Tempia
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        <a href="https://wa.me/34689042653?text=Hola%20Escalia%2C%20me%20gustar%C3%ADa%20automatizar%20mi%20negocio." target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-sm font-medium text-ink transition hover:border-ink/30">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 text-emerald-600"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.8.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+          Escríbenos por WhatsApp
         </a>
-      </article>
-      <article id="pide-digital" class="flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-8 md:p-10">
-        <div class="-mx-8 -mt-8 mb-8 overflow-hidden rounded-t-2xl border-b border-primary-foreground/10 bg-background md:-mx-10 md:-mt-10">
-          <img src="/pide-digital.jpg" alt="Pide Digital — carta online de demostración" loading="lazy" class="aspect-[16/11] w-full object-cover object-top"/>
+      </div>
+      <dl class="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-6 text-sm">
+        <div><dt class="font-display text-2xl text-ink">24/7</dt><dd class="mt-1 text-muted">Reservas y pedidos</dd></div>
+        <div><dt class="font-display text-2xl text-ink">0%</dt><dd class="mt-1 text-muted">Comisión por pedido</dd></div>
+        <div><dt class="font-display text-2xl text-ink">WhatsApp</dt><dd class="mt-1 text-muted">Avisos automáticos</dd></div>
+      </dl>
+    </div>
+
+    <div class="relative md:col-span-6">
+      <div class="absolute -right-10 -top-10 h-72 w-72 rounded-full bg-tempia/15 blur-3xl"></div>
+      <div class="absolute -bottom-10 -left-6 h-72 w-72 rounded-full bg-pide/20 blur-3xl"></div>
+      <div class="relative">
+        <div class="browser shadow-device md:ml-10">
+          <div class="browser-bar"><i></i><i></i><i></i><span>pide · carta online</span></div>
+          <img src="/pide-digital.jpg" alt="Pide Digital — carta online de pedidos" class="aspect-[16/10] w-full object-cover object-top"/>
         </div>
-        <div class="flex items-center justify-between gap-4">
-          <span class="grid h-12 w-12 place-items-center rounded-xl bg-primary-foreground/10 text-accent">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-6 w-6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          </span>
-          <span class="rounded-full border border-primary-foreground/20 px-3 py-1 text-xs text-primary-foreground/80">Para comida rápida</span>
+        <div class="phone absolute -bottom-12 left-0 w-[36%] md:-left-6">
+          <div class="phone-screen">
+            <img src="/tempia.jpg" alt="Tempia — app de citas" class="aspect-[9/17] w-full object-cover object-top pt-5"/>
+          </div>
         </div>
-        <h3 class="mt-6 font-display text-4xl">Pide Digital</h3>
-        <p class="mt-4 text-primary-foreground/75">Tu propia página de pedidos online para kebabs, pizzerías, hamburgueserías y comida rápida. Ventas automatizadas, sin comisiones de plataformas.</p>
-        <ul class="mt-6 flex-1 space-y-3">
-          <li class="flex items-start gap-3 text-sm text-primary-foreground/90">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mt-0.5 h-4 w-4 flex-shrink-0 text-accent"><polyline points="20 6 9 17 4 12"/></svg>
-            Carta digital con fotos y precios
-          </li>
-          <li class="flex items-start gap-3 text-sm text-primary-foreground/90">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mt-0.5 h-4 w-4 flex-shrink-0 text-accent"><polyline points="20 6 9 17 4 12"/></svg>
-            Pedidos online desde el móvil, para recoger o a domicilio
-          </li>
-          <li class="flex items-start gap-3 text-sm text-primary-foreground/90">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mt-0.5 h-4 w-4 flex-shrink-0 text-accent"><polyline points="20 6 9 17 4 12"/></svg>
-            Pedidos que llegan ordenados al negocio
-          </li>
-          <li class="flex items-start gap-3 text-sm text-primary-foreground/90">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mt-0.5 h-4 w-4 flex-shrink-0 text-accent"><polyline points="20 6 9 17 4 12"/></svg>
-            Automatización de ventas sin intermediarios
-          </li>
-          <li class="flex items-start gap-3 text-sm text-primary-foreground/90">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mt-0.5 h-4 w-4 flex-shrink-0 text-accent"><polyline points="20 6 9 17 4 12"/></svg>
-            Código QR para mesa, mostrador y redes
-          </li>
-        </ul>
-        <a href="https://esquina-del-sabor-demo.vercel.app" target="_blank" rel="noreferrer" class="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-background px-6 py-3 text-sm font-medium text-primary transition hover:bg-surface">
-          Ver demo de Pide Digital
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </article>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="proceso" class="border-b border-border/60">
+<!-- PARA QUIÉN -->
+<section class="border-b border-line bg-white">
+  <div class="mx-auto flex max-w-6xl flex-col items-center gap-5 px-6 py-8 md:flex-row md:justify-between">
+    <p class="text-sm font-medium text-muted">Pensado para negocios como el tuyo</p>
+    <ul class="flex flex-wrap justify-center gap-2 text-sm text-ink" id="sectors"></ul>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema" class="border-b border-line">
   <div class="mx-auto max-w-6xl px-6 py-24">
     <div class="grid gap-12 md:grid-cols-12">
-      <div class="md:col-span-4">
-        <p class="text-xs uppercase tracking-[0.2em] text-muted-foreground">04 · Cómo trabajamos</p>
-        <h2 class="mt-4 font-display text-4xl text-ink md:text-5xl">Tres pasos. Sin misterios.</h2>
-        <p class="mt-4 text-muted-foreground">Un proceso directo, pensado para dueños de negocio ocupados.</p>
+      <div class="md:col-span-5">
+        <p class="eyebrow text-muted">El problema</p>
+        <h2 class="mt-4 font-display text-4xl leading-[1.05] text-ink md:text-5xl">Cada semana pierdes horas en tareas que no te hacen ganar dinero.</h2>
+        <p class="mt-5 text-lg text-muted">Contestar mensajes, apuntar citas, tomar pedidos por teléfono, cuadrar la caja… Todo eso se puede automatizar.</p>
       </div>
-      <ol class="md:col-span-8 md:pl-10" id="process-list"></ol>
+      <ul class="grid gap-4 sm:grid-cols-2 md:col-span-7" id="problem-list"></ul>
     </div>
   </div>
 </section>
 
-<section class="border-b border-border/60 bg-surface/60">
+<!-- PRODUCTOS -->
+<section id="productos" class="border-b border-line bg-white">
+  <div class="mx-auto max-w-6xl px-6 py-24">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow text-muted">Nuestros productos</p>
+      <h2 class="mt-4 font-display text-4xl leading-[1.05] text-ink md:text-5xl">Dos herramientas, un objetivo: que vendas más y trabajes menos.</h2>
+    </div>
+
+    <article id="tempia" class="mt-16 scroll-mt-24 overflow-hidden rounded-[2rem] border border-tempia-line bg-tempia-tint">
+      <div class="grid items-center gap-12 p-8 md:grid-cols-12 md:p-14">
+        <div class="md:col-span-6">
+          <div class="flex items-center gap-3">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-tempia text-white shadow-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
+            </span>
+            <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-tempia-dark">Para negocios con cita</span>
+          </div>
+          <h3 class="mt-6 font-display text-5xl text-ink">Tempia</h3>
+          <p class="mt-2 text-lg font-medium text-tempia-dark">Tú atiendes, Tempia organiza.</p>
+          <p class="mt-4 text-muted">Agenda, cobros y clientes para peluquerías, barberías, centros de depilación, masajes, uñas y estética. Tus clientes reservan solos y un asistente con IA les responde.</p>
+          <ul class="mt-6 grid gap-3 sm:grid-cols-2" data-bullets="tempia"></ul>
+          <a href="https://tempia.escaliadigital.com" target="_blank" rel="noreferrer" class="mt-9 inline-flex items-center gap-2 rounded-full bg-tempia px-6 py-3 text-sm font-medium text-white transition hover:bg-tempia-dark">
+            Visitar Tempia
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+        <div class="relative flex justify-center md:col-span-6">
+          <div class="absolute inset-x-10 bottom-0 top-10 rounded-full bg-tempia/20 blur-3xl"></div>
+          <div class="phone relative w-[62%] max-w-[270px] rotate-[-3deg]">
+            <div class="phone-screen">
+              <img src="/tempia.jpg" alt="Tempia — pantalla de acceso de la app" loading="lazy" class="aspect-[9/17] w-full object-cover object-top pt-5"/>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article id="pide-digital" class="mt-8 scroll-mt-24 overflow-hidden rounded-[2rem] border border-pide-line bg-pide-tint">
+      <div class="grid items-center gap-12 p-8 md:grid-cols-12 md:p-14">
+        <div class="relative order-2 md:order-1 md:col-span-6">
+          <div class="absolute inset-x-6 bottom-0 top-10 rounded-full bg-pide/30 blur-3xl"></div>
+          <div class="browser relative shadow-device rotate-[2deg]">
+            <div class="browser-bar"><i></i><i></i><i></i><span>tu-negocio · carta online</span></div>
+            <img src="/pide-digital.jpg" alt="Pide Digital — carta online de demostración" loading="lazy" class="aspect-[16/11] w-full object-cover object-top"/>
+          </div>
+        </div>
+        <div class="order-1 md:order-2 md:col-span-6">
+          <div class="flex items-center gap-3">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-pide-dark text-pide shadow-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </span>
+            <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-pide-dark">Para comida rápida</span>
+          </div>
+          <h3 class="mt-6 font-display text-5xl text-ink">Pide Digital</h3>
+          <p class="mt-2 text-lg font-medium text-pide-dark">Tu carta online, tus pedidos, sin comisiones.</p>
+          <p class="mt-4 text-muted">Página de pedidos propia para kebabs, pizzerías, hamburgueserías y comida rápida. El cliente pide y paga desde el móvil, y le avisamos por WhatsApp cuando está listo.</p>
+          <ul class="mt-6 grid gap-3 sm:grid-cols-2" data-bullets="pide"></ul>
+          <a href="https://esquina-del-sabor-demo.vercel.app" target="_blank" rel="noreferrer" class="mt-9 inline-flex items-center gap-2 rounded-full bg-pide-dark px-6 py-3 text-sm font-medium text-white transition hover:bg-ink">
+            Ver demo de Pide Digital
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- AUTOMATIZACIÓN E IA -->
+<section id="automatizacion" class="border-b border-line bg-ink text-white">
+  <div class="mx-auto max-w-6xl px-6 py-24">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="eyebrow text-white/50">Automatización e IA</p>
+        <h2 class="mt-4 font-display text-4xl leading-[1.05] md:text-5xl">Lo repetitivo lo hace el sistema. Tú, a lo tuyo.</h2>
+        <p class="mt-5 text-lg text-white/60">Nuestras herramientas trabajan mientras tú atiendes: responden, recuerdan, avisan y ordenan la información de tu negocio.</p>
+      </div>
+      <div class="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 md:col-span-7" id="auto-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" class="border-b border-line">
+  <div class="mx-auto max-w-6xl px-6 py-24">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow text-muted">Cómo trabajamos</p>
+      <h2 class="mt-4 font-display text-4xl text-ink md:text-5xl">Tres pasos. Sin misterios.</h2>
+    </div>
+    <ol class="mt-14 grid gap-6 md:grid-cols-3" id="process-list"></ol>
+  </div>
+</section>
+
+<!-- CONFIANZA -->
+<section class="border-b border-line bg-white">
   <div class="mx-auto max-w-6xl px-6 py-20">
     <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-5">
-        <p class="text-xs uppercase tracking-[0.2em] text-muted-foreground">05 · Cómo trabajamos contigo</p>
-        <h2 class="mt-4 font-display text-4xl text-ink md:text-5xl">Un estudio, no una agencia.</h2>
+        <p class="eyebrow text-muted">Por qué Escalia</p>
+        <h2 class="mt-4 font-display text-4xl leading-[1.05] text-ink md:text-5xl">Un estudio cercano, no una gran empresa.</h2>
       </div>
-      <ul class="space-y-4 md:col-span-6 md:col-start-7" id="trust-list"></ul>
+      <ul class="space-y-5 md:col-span-6 md:col-start-7" id="trust-list"></ul>
     </div>
   </div>
 </section>
 
-<section id="contacto" class="border-b border-border/60">
-  <div class="mx-auto max-w-6xl px-6 py-28 text-center">
-    <p class="text-xs uppercase tracking-[0.2em] text-muted-foreground">06 · Hablemos</p>
-    <h2 class="mx-auto mt-5 max-w-3xl font-display text-5xl leading-[1.05] text-ink md:text-6xl">
-      ¿Tienes un negocio y crees que necesitas <span class="text-primary">software hecho a tu medida</span>?
-    </h2>
-    <p class="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">Cuéntanos qué haces y en qué se te va el tiempo. Te respondemos personalmente en menos de 24h.</p>
-    <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
-      <a href="https://wa.me/34689042653?text=Hola%20Escalia%2C%20me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20una%20caja%20digital%20para%20mi%20negocio." target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition hover:opacity-90">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        Escríbenos por WhatsApp
-      </a>
-    </div>
-
-    <p class="mx-auto mt-8 max-w-md text-sm text-muted-foreground">O escríbenos directamente aquí:</p>
-    <form id="contact-form" class="mx-auto mt-4 max-w-md text-left" novalidate>
-      <div class="grid gap-4">
-        <div>
-          <label for="cf-name" class="mb-1 block text-sm font-medium text-foreground">Nombre</label>
-          <input id="cf-name" name="name" type="text" required class="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-sm text-foreground" placeholder="Tu nombre" />
+<!-- CONTACTO -->
+<section id="contacto" class="border-b border-line">
+  <div class="mx-auto max-w-6xl px-6 py-24">
+    <div class="overflow-hidden rounded-[2rem] border border-line bg-white shadow-card">
+      <div class="grid md:grid-cols-2">
+        <div class="relative bg-ink p-10 text-white md:p-14">
+          <p class="eyebrow text-white/50">Hablemos</p>
+          <h2 class="mt-4 font-display text-4xl leading-[1.05] md:text-5xl">¿Qué te gustaría automatizar en tu negocio?</h2>
+          <p class="mt-5 text-white/60">Cuéntanos a qué te dedicas y en qué se te va el tiempo. Te respondemos personalmente en menos de 24 h.</p>
+          <div class="mt-8 flex flex-col gap-3">
+            <a href="https://wa.me/34689042653?text=Hola%20Escalia%2C%20me%20gustar%C3%ADa%20automatizar%20mi%20negocio." target="_blank" rel="noreferrer" class="inline-flex w-fit items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-medium text-white transition hover:bg-emerald-600">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.8.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+              Escríbenos por WhatsApp
+            </a>
+            <a href="mailto:contacto@escaliadigital.com" class="text-sm text-white/70 hover:text-white">contacto@escaliadigital.com</a>
+          </div>
         </div>
-        <div>
-          <label for="cf-email" class="mb-1 block text-sm font-medium text-foreground">Tu email</label>
-          <input id="cf-email" name="email" type="email" required class="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-sm text-foreground" placeholder="tu@correo.com" />
+        <div class="p-10 md:p-14">
+          <p class="text-sm font-medium text-ink">O escríbenos aquí</p>
+          <form id="contact-form" class="mt-5" novalidate>
+            <div class="grid gap-4">
+              <div>
+                <label for="cf-name" class="mb-1 block text-sm font-medium text-ink">Nombre</label>
+                <input id="cf-name" name="name" type="text" required class="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink outline-none focus:border-ink/40" placeholder="Tu nombre" />
+              </div>
+              <div>
+                <label for="cf-email" class="mb-1 block text-sm font-medium text-ink">Tu email</label>
+                <input id="cf-email" name="email" type="email" required class="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink outline-none focus:border-ink/40" placeholder="tu@correo.com" />
+              </div>
+              <div>
+                <label for="cf-message" class="mb-1 block text-sm font-medium text-ink">Mensaje</label>
+                <textarea id="cf-message" name="message" required rows="4" class="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink outline-none focus:border-ink/40" placeholder="Tengo una barbería y quiero que los clientes reserven solos…"></textarea>
+              </div>
+              <button type="submit" id="cf-submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-white transition hover:bg-black disabled:opacity-60">
+                Enviar mensaje
+              </button>
+              <p id="cf-status" class="text-sm" aria-live="polite"></p>
+            </div>
+          </form>
         </div>
-        <div>
-          <label for="cf-message" class="mb-1 block text-sm font-medium text-foreground">Mensaje</label>
-          <textarea id="cf-message" name="message" required rows="4" class="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-sm text-foreground" placeholder="Cuéntanos qué haces y en qué se te va el tiempo..."></textarea>
-        </div>
-        <button type="submit" id="cf-submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:opacity-60">
-          Enviar mensaje
-        </button>
-        <p id="cf-status" class="text-sm" aria-live="polite"></p>
       </div>
-    </form>
+    </div>
   </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
-  <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 py-10 text-sm text-muted-foreground md:flex-row md:items-center">
-    <div class="flex items-center gap-2">
-      <span class="grid h-6 w-6 place-items-center rounded bg-primary text-primary-foreground">
+  <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 py-10 text-sm text-muted md:flex-row md:items-center">
+    <div class="flex items-center gap-2.5">
+      <span class="grid h-7 w-7 place-items-center rounded-md bg-ink text-white">
         <span class="font-display text-sm leading-none">e</span>
       </span>
-      <span>© <span id="year"></span> Escalia Digital</span>
+      <span>© <span id="year"></span> Escalia Digital · Estudio de automatización e IA</span>
     </div>
-    <div class="flex flex-wrap gap-6">
-      <a href="#tempia" class="hover:text-foreground">Tempia</a>
-      <a href="#pide-digital" class="hover:text-foreground">Pide Digital</a>
-      <a href="#contacto" class="hover:text-foreground">Contacto</a>
-      <a href="mailto:contacto@escaliadigital.com" class="hover:text-foreground">contacto@escaliadigital.com</a>
-      <button type="button" onclick="copiarEmail(this)" class="copy-email-btn inline-flex items-center gap-1.5 hover:text-foreground" aria-label="Copiar email">
+    <div class="flex flex-wrap items-center gap-6">
+      <a href="#tempia" class="hover:text-ink">Tempia</a>
+      <a href="#pide-digital" class="hover:text-ink">Pide Digital</a>
+      <a href="#contacto" class="hover:text-ink">Contacto</a>
+      <a href="mailto:contacto@escaliadigital.com" class="hover:text-ink">contacto@escaliadigital.com</a>
+      <button type="button" onclick="copiarEmail(this)" class="inline-flex items-center gap-1.5 hover:text-ink" aria-label="Copiar email">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         <span class="copy-email-label">Copiar</span>
       </button>
@@ -298,11 +328,7 @@ function copiarEmail(btn) {
   const original = label.textContent;
   navigator.clipboard.writeText(email).then(() => {
     label.textContent = '¡Copiado!';
-    btn.classList.add('text-primary');
-    setTimeout(() => {
-      label.textContent = original;
-      btn.classList.remove('text-primary');
-    }, 2000);
+    setTimeout(() => { label.textContent = original; }, 2000);
   }).catch(() => {
     label.textContent = 'Error al copiar';
     setTimeout(() => { label.textContent = original; }, 2000);
@@ -323,6 +349,7 @@ if (contactForm) {
     submitBtn.textContent = 'Enviando...';
     status.textContent = '';
     status.className = 'text-sm';
+    status.style.color = '';
 
     try {
       const res = await fetch('/api/contact', {
@@ -333,11 +360,10 @@ if (contactForm) {
       const data = await res.json();
       if (res.ok) {
         status.textContent = '¡Mensaje enviado! Te responderemos en menos de 24h.';
-        status.className = 'text-sm text-primary';
+        status.className = 'text-sm text-emerald-700';
         contactForm.reset();
       } else {
         status.textContent = data.error || 'Algo salió mal. Intenta de nuevo o escríbenos por WhatsApp.';
-        status.className = 'text-sm';
         status.style.color = '#c0392b';
       }
     } catch (err) {
@@ -350,54 +376,71 @@ if (contactForm) {
   });
 }
 
+const check = (cls) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mt-0.5 h-4 w-4 flex-shrink-0 ${cls}"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+const sectors = ['Peluquerías','Barberías','Estética y uñas','Masajes','Depilación','Kebabs','Pizzerías','Hamburgueserías'];
+document.getElementById('sectors').innerHTML = sectors.map(s=>`<li class="rounded-full border border-line bg-paper px-3 py-1">${s}</li>`).join('');
+
 const problems = [
-  {icon:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>', text:'Agenda en papel y llamadas perdidas.'},
-  {icon:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>', text:'WhatsApp desordenado con clientes.'},
-  {icon:'<rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>', text:'Cuentas apuntadas en un cuaderno.'},
-  {icon:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>', text:'Pedidos por teléfono que se confunden y comisiones altas de las apps de reparto.'},
+  {icon:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>', title:'Agenda en papel', text:'Citas apuntadas a mano, huecos vacíos y clientes que se olvidan.'},
+  {icon:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>', title:'WhatsApp sin control', text:'Mensajes a todas horas preguntando lo mismo.'},
+  {icon:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>', title:'Pedidos por teléfono', text:'Pedidos que se confunden y apps de reparto con comisiones altas.'},
+  {icon:'<rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>', title:'Cuentas en un cuaderno', text:'No sabes qué día rinde más ni cuánto facturas de verdad.'},
 ];
 document.getElementById('problem-list').innerHTML = problems.map(p=>`
-  <li class="flex items-center gap-4 rounded-xl border border-border bg-background px-4 py-3">
-    <span class="grid h-9 w-9 place-items-center rounded-lg bg-surface text-primary">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4">${p.icon}</svg>
+  <li class="rounded-2xl border border-line bg-white p-6 shadow-card">
+    <span class="grid h-10 w-10 place-items-center rounded-xl bg-soft text-ink">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5">${p.icon}</svg>
     </span>
-    <span class="text-sm text-foreground">${p.text}</span>
+    <h3 class="mt-4 font-semibold text-ink">${p.title}</h3>
+    <p class="mt-1 text-sm text-muted">${p.text}</p>
   </li>`).join('');
 
-const solutions = [
-  {icon:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>', title:'Citas y pedidos', text:'La agenda del día o los pedidos entrantes, todo ordenado y sin confusiones.'},
-  {icon:'<rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>', title:'Cobros claros', text:'Caja en tiempo real: efectivo, tarjeta y transferencia, sin hojas de cálculo.'},
-  {icon:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>', title:'Clientes registrados', text:'Cada cliente, cita o pedido queda registrado, listo para consultar.'},
-  {icon:'<line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/>', title:'Analítica útil', text:'Sabes cuántos clientes atiendes, cuánto facturas y qué día rinde más.'},
+const bullets = {
+  tempia: ['Reservas online 24/7','Asistente IA que responde a tus clientes','Recordatorios por WhatsApp','Caja: efectivo, tarjeta y transferencia','Ficha de clientes e historial','Panel de ingresos y rendimiento'],
+  pide: ['Carta digital con fotos y precios','Pedidos desde el móvil','Para recoger o a domicilio','Aviso por WhatsApp al cliente','Panel de pedidos para el negocio','Código QR para mesa y redes'],
+};
+document.querySelectorAll('[data-bullets]').forEach(ul=>{
+  const k = ul.dataset.bullets;
+  const cls = k==='tempia' ? 'text-tempia' : 'text-pide';
+  ul.innerHTML = bullets[k].map(b=>`<li class="flex items-start gap-2.5 text-sm text-ink">${check(cls)}${b}</li>`).join('');
+});
+
+const autos = [
+  {icon:'<path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>', title:'Asistente con IA', text:'Responde las dudas de tus clientes y les ayuda a reservar, a cualquier hora.'},
+  {icon:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>', title:'Avisos por WhatsApp', text:'Recordatorios de cita y aviso de "tu pedido está listo", sin escribir tú nada.'},
+  {icon:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>', title:'Reservas y pedidos solos', text:'Tus clientes reservan o piden desde el móvil. Todo llega ordenado a tu panel.'},
+  {icon:'<line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/>', title:'Tus números, claros', text:'Ingresos, clientes y mejores días de un vistazo, para decidir mejor.'},
 ];
-document.getElementById('solution-grid').innerHTML = solutions.map(s=>`
-  <div class="bg-background p-8">
-    <span class="grid h-10 w-10 place-items-center rounded-lg text-primary" style="background:oklch(0.36 0.06 155 / 5%)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5">${s.icon}</svg>
+document.getElementById('auto-grid').innerHTML = autos.map(a=>`
+  <div class="bg-ink p-7">
+    <span class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-pide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5">${a.icon}</svg>
     </span>
-    <h3 class="mt-5 text-lg font-semibold text-foreground">${s.title}</h3>
-    <p class="mt-2 text-sm text-muted-foreground">${s.text}</p>
+    <h3 class="mt-5 font-semibold text-white">${a.title}</h3>
+    <p class="mt-2 text-sm text-white/60">${a.text}</p>
   </div>`).join('');
 
 const steps = [
-  {n:'01',title:'Entendemos tu negocio',text:'Hablamos contigo, vemos cómo trabajas, qué te roba tiempo y qué necesitas de verdad.'},
-  {n:'02',title:'Construimos tu caja digital',text:'Diseñamos una app a medida de tu oficio: solo lo que usas, exactamente como lo necesitas.'},
-  {n:'03',title:'Te acompañamos',text:'Soporte directo, mejoras continuas y una relación cercana con el estudio que la construye.'},
+  {n:'01',title:'Hablamos',text:'Nos cuentas cómo trabajas y qué te quita tiempo. Sin tecnicismos.'},
+  {n:'02',title:'Lo dejamos listo',text:'Configuramos Tempia o Pide Digital con tu negocio: servicios, carta, horarios y precios.'},
+  {n:'03',title:'Te acompañamos',text:'Soporte directo y mejoras continuas. Tu herramienta crece contigo.'},
 ];
-document.getElementById('process-list').innerHTML = steps.map((s,i)=>`
-  <li class="grid grid-cols-[auto_1fr] gap-6 py-8${i!==steps.length-1?' border-b border-border':''}">
-    <span class="font-display text-3xl text-accent">${s.n}</span>
-    <div><h3 class="text-xl font-semibold text-foreground">${s.title}</h3><p class="mt-2 text-muted-foreground">${s.text}</p></div>
+document.getElementById('process-list').innerHTML = steps.map(s=>`
+  <li class="rounded-2xl border border-line bg-white p-8 shadow-card">
+    <span class="font-display text-4xl text-pide">${s.n}</span>
+    <h3 class="mt-5 text-xl font-semibold text-ink">${s.title}</h3>
+    <p class="mt-2 text-muted">${s.text}</p>
   </li>`).join('');
 
 const trustPoints = [
-  'Estudio pequeño y especializado en software de gestión — no una agencia genérica.',
-  'Hablas siempre con quien construye tu solución. Trato cercano, transparente, sin intermediarios ni comerciales.',
-  'Compromiso a largo plazo: tu software evoluciona contigo.',
+  'Especializados en negocios locales: sabemos cómo funciona una barbería o un kebab por dentro.',
+  'Hablas siempre con quien construye tu herramienta. Trato cercano, sin intermediarios.',
+  'Herramientas listas para usar, con cuota mensual. Sin proyectos eternos ni sorpresas.',
 ];
 document.getElementById('trust-list').innerHTML = trustPoints.map(p=>`
-  <li class="flex items-start gap-3 text-lg text-foreground">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mt-1.5 h-4 w-4 flex-shrink-0 text-primary"><polyline points="20 6 9 17 4 12"/></svg>
+  <li class="flex items-start gap-3 text-lg text-ink">
+    <span class="mt-1 grid h-6 w-6 flex-shrink-0 place-items-center rounded-full bg-ink text-white">${check('h-3 w-3 mt-0')}</span>
     ${p}
   </li>`).join('');
 </script>
