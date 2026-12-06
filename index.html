@@ -20,8 +20,8 @@ tailwind.config = {
       colors: {
         paper:'#FAFAF7',
         ink:'#111214',
-        body:'#3A3D44',
-        muted:'#6B6F78',
+        body:'#2B2E35',
+        muted:'#4F535C',
         line:'#E7E6E1',
         soft:'#F2F1EC',
         tempia:{ DEFAULT:'#5B2EFF', dark:'#3D1BC7', tint:'#F3EFFF', line:'#E1D8FF' },
@@ -48,7 +48,7 @@ tailwind.config = {
   .browser{border-radius:1rem;overflow:hidden;background:#fff;border:1px solid rgba(17,18,20,.08);}
   .browser-bar{display:flex;align-items:center;gap:.35rem;padding:.6rem .8rem;background:#F2F1EC;border-bottom:1px solid rgba(17,18,20,.06);}
   .browser-bar i{width:.55rem;height:.55rem;border-radius:999px;background:#D6D4CD;display:block;}
-  .browser-bar span{margin-left:.6rem;flex:1;font-size:.7rem;color:#6B6F78;background:#fff;border-radius:999px;padding:.2rem .7rem;}
+  .browser-bar span{margin-left:.6rem;flex:1;font-size:.7rem;color:#4F535C;background:#fff;border-radius:999px;padding:.2rem .7rem;}
 </style>
 </head>
 <body class="bg-paper text-body font-sans">
@@ -82,13 +82,13 @@ tailwind.config = {
     <div class="md:col-span-6">
       <div class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-xs text-muted shadow-card">
         <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span></span>
-        Estudio de automatización e IA
+        Estudio de automatización e IA · Especialistas en comida rápida
       </div>
       <h1 class="mt-6 font-display text-5xl leading-[1.02] text-ink md:text-[3.4rem] lg:text-[4.2rem]">
         Tu negocio local,<br/>funcionando <span class="relative whitespace-nowrap">en automático<svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" fill="none" preserveAspectRatio="none"><path d="M2 9c60-6 180-8 296-3" stroke="#F5A524" stroke-width="4" stroke-linecap="round"/></svg></span>.
       </h1>
       <p class="mt-7 max-w-lg text-lg leading-relaxed text-muted">
-        Creamos herramientas con automatización e inteligencia artificial que <strong class="font-semibold text-ink">atienden, organizan y venden por ti</strong>: reservas, pedidos, cobros y avisos por WhatsApp. Listas para usar, sin complicaciones.
+        Creamos herramientas con automatización e inteligencia artificial que <strong class="font-semibold text-ink">atienden, organizan y venden por ti</strong>: pedidos online, reservas, cobros y avisos por WhatsApp. Nuestra especialidad: <strong class="font-semibold text-ink">digitalizar negocios de comida rápida</strong>.
       </p>
       <div class="mt-9 flex flex-wrap items-center gap-3">
         <a href="#productos" class="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-white transition hover:bg-black">
@@ -108,16 +108,35 @@ tailwind.config = {
     </div>
 
     <div class="relative md:col-span-6">
-      <div class="absolute -right-10 -top-10 h-72 w-72 rounded-full bg-tempia/15 blur-3xl"></div>
-      <div class="absolute -bottom-10 -left-6 h-72 w-72 rounded-full bg-pide/20 blur-3xl"></div>
-      <div class="relative">
-        <div class="browser shadow-device md:ml-10">
-          <div class="browser-bar"><i></i><i></i><i></i><span>pide · carta online</span></div>
-          <img src="/pide-digital.jpg" alt="Pide Digital — carta online de pedidos" class="aspect-[16/10] w-full object-cover object-top"/>
+      <div class="absolute -right-10 -top-10 h-72 w-72 rounded-full bg-pide/25 blur-3xl"></div>
+      <div class="absolute -bottom-10 -left-6 h-64 w-64 rounded-full bg-pide/15 blur-3xl"></div>
+      <div class="relative px-2 pb-10 pt-8 md:px-0">
+        <div class="browser shadow-device">
+          <div class="browser-bar"><i></i><i></i><i></i><span>tu-negocio · pedidos online</span></div>
+          <img src="/pide-digital.jpg" alt="Pide Digital — carta online de pedidos para comida rápida" class="aspect-[16/11] w-full object-cover object-top"/>
         </div>
-        <div class="phone absolute -bottom-12 left-0 w-[36%] md:-left-6">
-          <div class="phone-screen">
-            <img src="/tempia.jpg" alt="Tempia — app de citas" class="aspect-[9/17] w-full object-cover object-top pt-5"/>
+        <!-- Tarjeta: nuevo pedido -->
+        <div class="absolute -top-2 right-2 w-60 rounded-2xl border border-line bg-white p-4 shadow-device md:-right-6">
+          <div class="flex items-center gap-3">
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-pide text-pide-dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </span>
+            <div>
+              <p class="text-sm font-semibold text-ink">Nuevo pedido</p>
+              <p class="text-xs text-muted">Para recoger · pagado online</p>
+            </div>
+          </div>
+        </div>
+        <!-- Tarjeta: WhatsApp -->
+        <div class="absolute -bottom-2 left-2 w-64 rounded-2xl border border-line bg-white p-4 shadow-device md:-left-8">
+          <div class="flex items-start gap-3">
+            <span class="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full bg-emerald-500 text-white">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+            </span>
+            <div>
+              <p class="text-xs font-medium text-emerald-700">WhatsApp automático</p>
+              <p class="mt-1 rounded-xl rounded-tl-sm bg-emerald-50 px-3 py-2 text-sm text-ink">¡Tu pedido está listo para recoger! ✅</p>
+            </div>
           </div>
         </div>
       </div>
@@ -155,9 +174,37 @@ tailwind.config = {
       <h2 class="mt-4 font-display text-4xl leading-[1.05] text-ink md:text-5xl">Dos herramientas, un objetivo: que vendas más y trabajes menos.</h2>
     </div>
 
-    <article id="tempia" class="mt-16 scroll-mt-24 overflow-hidden rounded-[2rem] border border-tempia-line bg-tempia-tint">
+    <article id="pide-digital" class="mt-16 scroll-mt-24 overflow-hidden rounded-[2rem] border border-pide-line bg-pide-tint">
       <div class="grid items-center gap-12 p-8 md:grid-cols-12 md:p-14">
-        <div class="md:col-span-6">
+        <div class="relative order-2 md:col-span-6">
+          <div class="absolute inset-x-6 bottom-0 top-10 rounded-full bg-pide/30 blur-3xl"></div>
+          <div class="browser relative shadow-device rotate-[2deg]">
+            <div class="browser-bar"><i></i><i></i><i></i><span>tu-negocio · carta online</span></div>
+            <img src="/pide-digital.jpg" alt="Pide Digital — carta online de demostración" loading="lazy" class="aspect-[16/11] w-full object-cover object-top"/>
+          </div>
+        </div>
+        <div class="order-1 md:col-span-6">
+          <div class="flex items-center gap-3">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-pide-dark text-pide shadow-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </span>
+            <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-pide-dark">Para comida rápida</span>
+            <span class="rounded-full bg-pide px-3 py-1 text-xs font-semibold text-pide-dark">★ Nuestra especialidad</span>
+          </div>
+          <h3 class="mt-6 font-display text-5xl text-ink">Pide Digital</h3>
+          <p class="mt-2 text-lg font-medium text-pide-dark">Tu carta online, tus pedidos, sin comisiones.</p>
+          <p class="mt-4 text-muted">Página de pedidos propia para kebabs, pizzerías, hamburgueserías y comida rápida. El cliente pide y paga desde el móvil, y le avisamos por WhatsApp cuando está listo.</p>
+          <ul class="mt-6 grid gap-3 sm:grid-cols-2" data-bullets="pide"></ul>
+          <a href="https://esquina-del-sabor-demo.vercel.app" target="_blank" rel="noreferrer" class="mt-9 inline-flex items-center gap-2 rounded-full bg-pide-dark px-6 py-3 text-sm font-medium text-white transition hover:bg-ink">
+            Ver demo de Pide Digital
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+    <article id="tempia" class="mt-8 scroll-mt-24 overflow-hidden rounded-[2rem] border border-tempia-line bg-tempia-tint">
+      <div class="grid items-center gap-12 p-8 md:grid-cols-12 md:p-14">
+        <div class="md:order-2 md:col-span-6">
           <div class="flex items-center gap-3">
             <span class="grid h-11 w-11 place-items-center rounded-xl bg-tempia text-white shadow-card">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
@@ -173,7 +220,7 @@ tailwind.config = {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
-        <div class="relative flex justify-center md:col-span-6">
+        <div class="relative flex justify-center md:order-1 md:col-span-6">
           <div class="absolute inset-x-10 bottom-0 top-10 rounded-full bg-tempia/20 blur-3xl"></div>
           <div class="phone relative w-[62%] max-w-[270px] rotate-[-3deg]">
             <div class="phone-screen">
@@ -184,46 +231,19 @@ tailwind.config = {
       </div>
     </article>
 
-    <article id="pide-digital" class="mt-8 scroll-mt-24 overflow-hidden rounded-[2rem] border border-pide-line bg-pide-tint">
-      <div class="grid items-center gap-12 p-8 md:grid-cols-12 md:p-14">
-        <div class="relative order-2 md:order-1 md:col-span-6">
-          <div class="absolute inset-x-6 bottom-0 top-10 rounded-full bg-pide/30 blur-3xl"></div>
-          <div class="browser relative shadow-device rotate-[2deg]">
-            <div class="browser-bar"><i></i><i></i><i></i><span>tu-negocio · carta online</span></div>
-            <img src="/pide-digital.jpg" alt="Pide Digital — carta online de demostración" loading="lazy" class="aspect-[16/11] w-full object-cover object-top"/>
-          </div>
-        </div>
-        <div class="order-1 md:order-2 md:col-span-6">
-          <div class="flex items-center gap-3">
-            <span class="grid h-11 w-11 place-items-center rounded-xl bg-pide-dark text-pide shadow-card">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            </span>
-            <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-pide-dark">Para comida rápida</span>
-          </div>
-          <h3 class="mt-6 font-display text-5xl text-ink">Pide Digital</h3>
-          <p class="mt-2 text-lg font-medium text-pide-dark">Tu carta online, tus pedidos, sin comisiones.</p>
-          <p class="mt-4 text-muted">Página de pedidos propia para kebabs, pizzerías, hamburgueserías y comida rápida. El cliente pide y paga desde el móvil, y le avisamos por WhatsApp cuando está listo.</p>
-          <ul class="mt-6 grid gap-3 sm:grid-cols-2" data-bullets="pide"></ul>
-          <a href="https://esquina-del-sabor-demo.vercel.app" target="_blank" rel="noreferrer" class="mt-9 inline-flex items-center gap-2 rounded-full bg-pide-dark px-6 py-3 text-sm font-medium text-white transition hover:bg-ink">
-            Ver demo de Pide Digital
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
-      </div>
-    </article>
   </div>
 </section>
 
 <!-- AUTOMATIZACIÓN E IA -->
-<section id="automatizacion" class="border-b border-line bg-ink text-white">
+<section id="automatizacion" class="border-b border-pide-line bg-pide-tint">
   <div class="mx-auto max-w-6xl px-6 py-24">
     <div class="grid gap-12 md:grid-cols-12">
       <div class="md:col-span-5">
-        <p class="eyebrow text-white/50">Automatización e IA</p>
-        <h2 class="mt-4 font-display text-4xl leading-[1.05] md:text-5xl">Lo repetitivo lo hace el sistema. Tú, a lo tuyo.</h2>
-        <p class="mt-5 text-lg text-white/60">Nuestras herramientas trabajan mientras tú atiendes: responden, recuerdan, avisan y ordenan la información de tu negocio.</p>
+        <p class="eyebrow text-pide-dark/70">Automatización e IA</p>
+        <h2 class="mt-4 font-display text-4xl leading-[1.05] text-ink md:text-5xl">Lo repetitivo lo hace el sistema. Tú, a lo tuyo.</h2>
+        <p class="mt-5 text-lg text-muted">Nuestras herramientas trabajan mientras tú atiendes: responden, recuerdan, avisan y ordenan la información de tu negocio.</p>
       </div>
-      <div class="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 md:col-span-7" id="auto-grid"></div>
+      <div class="grid gap-4 sm:grid-cols-2 md:col-span-7" id="auto-grid"></div>
     </div>
   </div>
 </section>
@@ -255,18 +275,18 @@ tailwind.config = {
 <!-- CONTACTO -->
 <section id="contacto" class="border-b border-line">
   <div class="mx-auto max-w-6xl px-6 py-24">
-    <div class="overflow-hidden rounded-[2rem] border border-line bg-white shadow-card">
+    <div class="overflow-hidden rounded-[2rem] border border-pide-line bg-white shadow-card">
       <div class="grid md:grid-cols-2">
-        <div class="relative bg-ink p-10 text-white md:p-14">
-          <p class="eyebrow text-white/50">Hablemos</p>
-          <h2 class="mt-4 font-display text-4xl leading-[1.05] md:text-5xl">¿Qué te gustaría automatizar en tu negocio?</h2>
-          <p class="mt-5 text-white/60">Cuéntanos a qué te dedicas y en qué se te va el tiempo. Te respondemos personalmente en menos de 24 h.</p>
+        <div class="relative bg-pide-tint p-10 md:p-14">
+          <p class="eyebrow text-pide-dark/70">Hablemos</p>
+          <h2 class="mt-4 font-display text-4xl leading-[1.05] text-ink md:text-5xl">¿Qué te gustaría automatizar en tu negocio?</h2>
+          <p class="mt-5 text-muted">Cuéntanos a qué te dedicas y en qué se te va el tiempo. Te respondemos personalmente en menos de 24 h.</p>
           <div class="mt-8 flex flex-col gap-3">
             <a href="https://wa.me/34689042653?text=Hola%20Escalia%2C%20me%20gustar%C3%ADa%20automatizar%20mi%20negocio." target="_blank" rel="noreferrer" class="inline-flex w-fit items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-medium text-white transition hover:bg-emerald-600">
               <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.8.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
               Escríbenos por WhatsApp
             </a>
-            <a href="mailto:contacto@escaliadigital.com" class="text-sm text-white/70 hover:text-white">contacto@escaliadigital.com</a>
+            <a href="mailto:contacto@escaliadigital.com" class="text-sm font-medium text-pide-dark hover:text-ink">contacto@escaliadigital.com</a>
           </div>
         </div>
         <div class="p-10 md:p-14">
@@ -378,7 +398,7 @@ if (contactForm) {
 
 const check = (cls) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mt-0.5 h-4 w-4 flex-shrink-0 ${cls}"><polyline points="20 6 9 17 4 12"/></svg>`;
 
-const sectors = ['Peluquerías','Barberías','Estética y uñas','Masajes','Depilación','Kebabs','Pizzerías','Hamburgueserías'];
+const sectors = ['Kebabs','Pizzerías','Hamburgueserías','Comida rápida','Peluquerías','Barberías','Estética y uñas','Masajes'];
 document.getElementById('sectors').innerHTML = sectors.map(s=>`<li class="rounded-full border border-line bg-paper px-3 py-1">${s}</li>`).join('');
 
 const problems = [
@@ -413,22 +433,22 @@ const autos = [
   {icon:'<line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/>', title:'Tus números, claros', text:'Ingresos, clientes y mejores días de un vistazo, para decidir mejor.'},
 ];
 document.getElementById('auto-grid').innerHTML = autos.map(a=>`
-  <div class="bg-ink p-7">
-    <span class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-pide">
+  <div class="rounded-2xl border border-pide-line bg-white p-7 shadow-card">
+    <span class="grid h-10 w-10 place-items-center rounded-xl bg-pide text-pide-dark">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5">${a.icon}</svg>
     </span>
-    <h3 class="mt-5 font-semibold text-white">${a.title}</h3>
-    <p class="mt-2 text-sm text-white/60">${a.text}</p>
+    <h3 class="mt-5 font-semibold text-ink">${a.title}</h3>
+    <p class="mt-2 text-sm text-muted">${a.text}</p>
   </div>`).join('');
 
 const steps = [
   {n:'01',title:'Hablamos',text:'Nos cuentas cómo trabajas y qué te quita tiempo. Sin tecnicismos.'},
-  {n:'02',title:'Lo dejamos listo',text:'Configuramos Tempia o Pide Digital con tu negocio: servicios, carta, horarios y precios.'},
+  {n:'02',title:'Lo dejamos listo',text:'Configuramos Pide Digital o Tempia con tu negocio: carta, servicios, horarios y precios.'},
   {n:'03',title:'Te acompañamos',text:'Soporte directo y mejoras continuas. Tu herramienta crece contigo.'},
 ];
 document.getElementById('process-list').innerHTML = steps.map(s=>`
   <li class="rounded-2xl border border-line bg-white p-8 shadow-card">
-    <span class="font-display text-4xl text-pide">${s.n}</span>
+    <span class="font-display text-4xl text-[#D98B0B]">${s.n}</span>
     <h3 class="mt-5 text-xl font-semibold text-ink">${s.title}</h3>
     <p class="mt-2 text-muted">${s.text}</p>
   </li>`).join('');
